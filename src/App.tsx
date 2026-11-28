@@ -22,6 +22,7 @@ import { SettingsSection } from './components/sections/SettingsSection';
 import { TeamSection } from './components/sections/TeamSection';
 import { ToastContainer } from './components/ui/DataPrimitives';
 import { AgencyProvider, useAgency } from './context/AgencyContext';
+import { SectionId } from './types/domain';
 
 const DashboardShell: React.FC = () => {
   const {
