@@ -717,26 +717,22 @@ main .overflow-x-auto:focus-visible {
 }
 
 
-/* True 0.5x mobile zoom-out: scale the entire agency dashboard,
-   including header, content, dialogs and bottom navigation. */
+/* Mobile content zoom: shrink the actual section UI by 1.5x.
+   Keep the header, navigation, sidebar drawer and global controls at normal size. */
 @media (max-width: 639px) {
   .dashboard-scale-frame {
-    zoom: 0.5;
-    width: 200%;
-    min-height: 200vh;
-    min-height: 200dvh;
+    zoom: 1;
+    width: 100%;
+    min-height: 100dvh;
   }
 
-  /* Preserve practical tap areas after scaling the visual interface. */
-  .dashboard-scale-frame button,
-  .dashboard-scale-frame [role="button"],
-  .dashboard-scale-frame select,
-  .dashboard-scale-frame input,
-  .dashboard-scale-frame textarea {
-    min-height: 88px;
+  .dashboard-section-scale {
+    zoom: 0.6666667;
+    width: 150%;
+    min-width: 0;
   }
 
-  .dashboard-scale-frame .mobile-app-nav button {
-    min-height: 116px;
+  .dashboard-section-scale > * {
+    max-width: 100%;
   }
 }
