@@ -574,3 +574,16 @@ main .overflow-x-auto:focus-visible {
     transition-duration: 150ms;
   }
 }
+
+
+/* Mobile dashboard zoom-out: show more of each section and table at first glance. */
+@media (max-width: 639px) {
+  #root main .dashboard-mobile-scale {
+    zoom: 0.75;
+    width: 133.333333%;
+  }
+
+  #root main .dashboard-mobile-scale table {
+    min-width: 480px !important;
+  }
+}
