@@ -728,7 +728,8 @@ main .overflow-x-auto:focus-visible {
 
   .dashboard-section-scale {
     zoom: 0.6666667;
-    width: 150%;
+    width: 150% !important;
+    max-width: none !important;
     min-width: 0;
   }
 
