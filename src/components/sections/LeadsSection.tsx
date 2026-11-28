@@ -4,6 +4,7 @@ import {
   BedDouble,
   CalendarPlus,
   CreditCard,
+  Download,
   Edit3,
   Eye,
   Maximize2,
