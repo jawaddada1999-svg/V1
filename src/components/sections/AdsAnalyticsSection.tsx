@@ -13,7 +13,7 @@ import {
 import { useAgency } from '../../context/AgencyContext';
 import { localizeCampaignName } from '../../i18n/localizeData';
 import { formatMAD, formatNumber } from '../../i18n/translations';
-import { AdPlatform } from '../../types/domain';
+import { AdCampaign, AdPlatform } from '../../types/domain';
 import { addDaysIso, getDateRangeBounds, getTodayIso, GlobalTimePeriod } from '../../utils/dateUtils';
 import {
   AreaTrendChart,
