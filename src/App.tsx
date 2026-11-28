@@ -108,6 +108,7 @@ const DashboardShell: React.FC = () => {
 
         <div className="flex-1 flex flex-col bg-[#F5F7F5] lg:rounded-ss-[26px] overflow-x-clip shadow-inner">
           <main className="flex-1 p-4 lg:p-6 pb-24 lg:pb-6 max-w-[1600px] w-full mx-auto">
+            <div className="dashboard-mobile-scale">
             <Suspense fallback={
               <div className="min-h-[320px] animate-pulse space-y-4" aria-label={language === 'ar' ? 'جارٍ تحميل القسم' : 'Loading section'}>
                 <div className="h-8 w-48 rounded-lg bg-slate-200/80" />
@@ -119,6 +120,7 @@ const DashboardShell: React.FC = () => {
             }>
               {renderSection()}
             </Suspense>
+            </div>
           </main>
 
           <footer className="px-6 py-3 border-t border-[#E3EAE5] bg-white/80 text-[11px] text-[#64748B] flex flex-wrap items-center justify-between gap-2 no-print">
