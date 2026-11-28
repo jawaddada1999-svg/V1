@@ -146,7 +146,7 @@ export const TopHeader: React.FC<{
       </div>
 
       {/* Center: Global Search */}
-      <div className="hidden md:block relative flex-1 max-w-md">
+      <div className="hidden lg:block relative flex-1 max-w-md min-w-0">
         <div className="relative group">
           <Search className="h-4 w-4 text-white/70 group-focus-within:text-[#1F2937] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none transition-colors" />
           <input
