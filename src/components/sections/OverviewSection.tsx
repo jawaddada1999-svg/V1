@@ -179,7 +179,7 @@ export const OverviewSection: React.FC = () => {
 
 
   {/* Main Executive KPI Cards (12 Cards including distinct 4 lead categories) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div className="overview-kpi-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <KpiCard
           title={t.overview.kpis.totalLeads}
           value={formatNumber(totalLeadsDisplay, language)}
