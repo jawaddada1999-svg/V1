@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { LayoutDashboard, Users, Building2, CalendarClock, MessageSquare } from 'lucide-react';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader } from './components/layout/TopHeader';
@@ -8,21 +8,22 @@ import {
   OwnerFormModal,
   PropertyFormModal,
 } from './components/modals/QuickModals';
-import { AdsAnalyticsSection } from './components/sections/AdsAnalyticsSection';
-import { AppointmentsSection } from './components/sections/AppointmentsSection';
-import { ConversationsSection } from './components/sections/ConversationsSection';
-import { LeadsSection } from './components/sections/LeadsSection';
-import { NotificationsSection } from './components/sections/NotificationsSection';
-import { OverviewSection } from './components/sections/OverviewSection';
-import { OwnersSection } from './components/sections/OwnersSection';
-import { PipelineSection } from './components/sections/PipelineSection';
-import { PropertiesSection } from './components/sections/PropertiesSection';
-import { ReportsSection } from './components/sections/ReportsSection';
-import { SettingsSection } from './components/sections/SettingsSection';
-import { TeamSection } from './components/sections/TeamSection';
 import { ToastContainer } from './components/ui/DataPrimitives';
 import { AgencyProvider, useAgency } from './context/AgencyContext';
 import { SectionId } from './types/domain';
+
+const AdsAnalyticsSection = lazy(() => import('./components/sections/AdsAnalyticsSection').then((module) => ({ default: module.AdsAnalyticsSection })));
+const AppointmentsSection = lazy(() => import('./components/sections/AppointmentsSection').then((module) => ({ default: module.AppointmentsSection })));
+const ConversationsSection = lazy(() => import('./components/sections/ConversationsSection').then((module) => ({ default: module.ConversationsSection })));
+const LeadsSection = lazy(() => import('./components/sections/LeadsSection').then((module) => ({ default: module.LeadsSection })));
+const NotificationsSection = lazy(() => import('./components/sections/NotificationsSection').then((module) => ({ default: module.NotificationsSection })));
+const OverviewSection = lazy(() => import('./components/sections/OverviewSection').then((module) => ({ default: module.OverviewSection })));
+const OwnersSection = lazy(() => import('./components/sections/OwnersSection').then((module) => ({ default: module.OwnersSection })));
+const PipelineSection = lazy(() => import('./components/sections/PipelineSection').then((module) => ({ default: module.PipelineSection })));
+const PropertiesSection = lazy(() => import('./components/sections/PropertiesSection').then((module) => ({ default: module.PropertiesSection })));
+const ReportsSection = lazy(() => import('./components/sections/ReportsSection').then((module) => ({ default: module.ReportsSection })));
+const SettingsSection = lazy(() => import('./components/sections/SettingsSection').then((module) => ({ default: module.SettingsSection })));
+const TeamSection = lazy(() => import('./components/sections/TeamSection').then((module) => ({ default: module.TeamSection })));
 
 const DashboardShell: React.FC = () => {
   const {
@@ -107,7 +108,17 @@ const DashboardShell: React.FC = () => {
 
         <div className="flex-1 flex flex-col bg-[#F5F7F5] lg:rounded-ss-[26px] overflow-x-clip shadow-inner">
           <main className="flex-1 p-4 lg:p-6 pb-24 lg:pb-6 max-w-[1600px] w-full mx-auto">
-            {renderSection()}
+            <Suspense fallback={
+              <div className="min-h-[320px] animate-pulse space-y-4" aria-label={language === 'ar' ? 'جارٍ تحميل القسم' : 'Loading section'}>
+                <div className="h-8 w-48 rounded-lg bg-slate-200/80" />
+                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                  {Array.from({ length: 4 }).map((_, index) => <div key={index} className="h-24 rounded-2xl bg-white shadow-sm" />)}
+                </div>
+                <div className="h-64 rounded-2xl bg-white shadow-sm" />
+              </div>
+            }>
+              {renderSection()}
+            </Suspense>
           </main>
 
           <footer className="px-6 py-3 border-t border-[#E3EAE5] bg-white/80 text-[11px] text-[#64748B] flex flex-wrap items-center justify-between gap-2 no-print">
