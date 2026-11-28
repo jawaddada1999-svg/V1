@@ -425,3 +425,92 @@ main table tbody tr:last-child td {
 
 .mobile-app-nav { padding-bottom: env(safe-area-inset-bottom); }
 @media (max-width: 1023px) { #root { min-height: 100dvh; } }
+
+
+/* Cross-device UX refinements: touch, safe areas, and viewport resilience */
+:root {
+  --touch-target-min: 44px;
+}
+html {
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+body {
+  overflow-x: hidden;
+}
+#root,
+#root > div {
+  min-width: 0;
+}
+#root main {
+  width: 100%;
+  min-width: 0;
+}
+#root main > section,
+#root main > div {
+  min-width: 0;
+}
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+button:not(.compact-control), [role="button"] {
+  min-height: 38px;
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  #root main {
+    padding: 1.125rem !important;
+  }
+  #root main > * {
+    min-width: 0;
+  }
+  .card-surface {
+    max-width: 100%;
+  }
+}
+@media (max-width: 1023px) {
+  .mobile-app-nav {
+    min-height: 62px;
+    padding-top: 3px;
+    padding-bottom: calc(3px + env(safe-area-inset-bottom));
+  }
+  #root main {
+    padding-bottom: calc(1rem + 5.25rem + env(safe-area-inset-bottom)) !important;
+  }
+  #root footer {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 639px) {
+  header.sticky {
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+  #root main {
+    padding-inline: 12px !important;
+  }
+  #root main > * {
+    max-width: 100%;
+  }
+  #root main [role="dialog"] {
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #root main .overflow-x-auto,
+  #root main [class*="overflow-x-scroll"] {
+    border-radius: 12px;
+  }
+}
+@media (max-height: 520px) and (max-width: 900px) {
+  header.sticky {
+    height: 56px;
+    min-height: 56px;
+  }
+  .mobile-app-nav {
+    min-height: 54px;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  button, [role="button"], select, input, textarea {
+    min-height: var(--touch-target-min);
+  }
+}
