@@ -93,7 +93,7 @@ const DashboardShell: React.FC = () => {
 
   return (
     <div
-      className="min-h-screen flex text-[#1F2937]"
+      className="dashboard-scale-frame min-h-screen flex text-[#1F2937]"
       style={{ backgroundColor: 'var(--agency-sidebar)' }}
     >
       <Sidebar
