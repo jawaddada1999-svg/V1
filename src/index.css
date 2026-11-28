@@ -574,3 +574,47 @@ main .overflow-x-auto:focus-visible {
     transition-duration: 150ms;
   }
 }
+
+
+/* Compact mobile dashboard density: show more KPI information without browser zoom. */
+@media (max-width: 639px) {
+  #root main .overview-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #root main .overview-kpi-grid .kpi-card {
+    min-width: 0;
+    padding: 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+  #root main .overview-kpi-grid .kpi-card > div:first-child > div:first-child {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  #root main .overview-kpi-grid .kpi-card .font-display {
+    font-size: 21px;
+    line-height: 1.15;
+  }
+  #root main .overview-kpi-grid .kpi-card .mt-1\\.5 {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  #root main .overview-kpi-grid .kpi-card svg {
+    max-width: 15px;
+    max-height: 15px;
+  }
+  #root main .overview-kpi-grid .kpi-card .font-display + div {
+    overflow-wrap: anywhere;
+  }
+  #root main .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  #root main .overview-kpi-grid { gap: 8px; }
+  #root main .overview-kpi-grid .kpi-card { padding: 10px; }
+  #root main .overview-kpi-grid .kpi-card .font-display { font-size: 19px; }
+}
