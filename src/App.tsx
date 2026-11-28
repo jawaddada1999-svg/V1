@@ -96,7 +96,7 @@ const DashboardShell: React.FC = () => {
             <span>{t.app.platformAttribution}</span>
           </footer>
         </div>
-        <nav className="mobile-app-nav lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-5 border-t border-white/30 bg-white/90 backdrop-blur-xl shadow-[0_-8px_28px_-14px_rgba(18,53,43,0.25)]" aria-label="Primary navigation">
+        <nav className="mobile-app-nav lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-5 border-t border-white/30 bg-white/95 backdrop-blur-xl shadow-[0_-8px_28px_-14px_rgba(18,53,43,0.25)]" aria-label="Primary navigation">
           {([
             {id:'overview',icon:LayoutDashboard,label:language==='ar'?'الرئيسية':language==='fr'?'Accueil':'Home'},
             {id:'leads',icon:Users,label:language==='ar'?'العملاء':language==='fr'?'Leads':'Leads'},
