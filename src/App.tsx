@@ -105,7 +105,7 @@ const DashboardShell: React.FC = () => {
             {id:'conversations',icon:MessageSquare,label:language==='ar'?'المحادثات':language==='fr'?'Messages':'Chat'},
           ] as {id:SectionId;icon:React.ComponentType<{className?:string}>;label:string}[]).map((item)=>{
             const Icon=item.icon;const active=activeSection===item.id;
-            return <button key={item.id} type="button" onClick={()=>setActiveSection(item.id)} className={`flex flex-col items-center justify-center gap-1 px-1 py-2.5 text-[10px] font-bold transition-colors ${active?'text-[#EA580C]':'text-slate-500'}`}><Icon className={`h-5 w-5 ${active?'stroke-[2.5]':'stroke-[1.8]'}`} /><span>{item.label}</span><span className={`h-1 w-5 rounded-full ${active?'bg-[#EA580C]':'bg-transparent'}`}/></button>
+            return <button key={item.id} type="button" onClick={()=>setActiveSection(item.id)} className={`relative flex min-h-[58px] flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EA580C] ${active?'text-[#EA580C]':'text-slate-500'}`} aria-current={active?'page':undefined}><Icon className={`h-5 w-5 ${active?'stroke-[2.5]':'stroke-[1.8]'}`} /><span>{item.label}</span><span className={`h-1 w-5 rounded-full ${active?'bg-[#EA580C]':'bg-transparent'}`}/></button>
           })}
         </nav>
       </div>
