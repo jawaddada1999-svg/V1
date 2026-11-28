@@ -529,7 +529,7 @@ export const PipelineSection: React.FC = () => {
       </div>
 
       {/* All Stages Visible Grid with Clients Listed Directly Underneath Each Status */}
-      <div className="w-full overflow-x-auto pb-3 overscroll-x-contain snap-x snap-mandatory"><div className="grid grid-flow-col auto-cols-[165px] sm:auto-cols-[185px] xl:auto-cols-[205px] gap-2 sm:gap-2.5 items-start w-max">
+      <div className="w-full max-w-full min-w-0 overflow-x-auto overflow-y-hidden pb-3 overscroll-x-contain snap-x snap-mandatory touch-pan-x"><div className="grid grid-flow-col auto-cols-[minmax(155px,1fr)] sm:auto-cols-[185px] xl:auto-cols-[205px] gap-2 sm:gap-2.5 items-start min-w-max">
         {PIPELINE_STAGES.map(({ status, key }) => {
           const stageLeads = filteredLeads
             .filter((l) =>
@@ -649,7 +649,7 @@ export const PipelineSection: React.FC = () => {
                             onChange={(e) => updateLead(lead.id, { status: e.target.value as LeadStatus })}
                             aria-label={t.pipeline.moveToStage}
                             title={t.leadStatuses[lead.status]}
-                            className={`min-w-0 flex-1 h-7 px-1 text-[9px] leading-none font-bold border rounded-md focus:outline-none focus:ring-1 focus:ring-black/20 ${leadStageStyle.badge} border-transparent`}
+                            className="min-w-0 flex-1 h-7 px-1 text-[9px] leading-none font-bold border border-slate-200 rounded-md bg-white text-zinc-950 focus:outline-none focus:ring-1 focus:ring-black/20"
                           >
                             {(Object.keys(t.leadStatuses) as LeadStatus[]).map((st) => (
                               <option key={st} value={st}>{t.leadStatuses[st]}</option>
