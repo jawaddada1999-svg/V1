@@ -529,7 +529,7 @@ export const PipelineSection: React.FC = () => {
       </div>
 
       {/* All Stages Visible Grid with Clients Listed Directly Underneath Each Status */}
-      <div className="w-full max-w-full min-w-0 overflow-x-auto overflow-y-hidden pb-3 overscroll-x-contain snap-x snap-mandatory touch-pan-x"><div className="grid grid-flow-col auto-cols-[minmax(155px,1fr)] sm:auto-cols-[185px] xl:auto-cols-[205px] gap-2 sm:gap-2.5 items-start min-w-max">
+      <div className="w-full max-w-full min-w-0 overflow-x-auto overflow-y-visible pb-3 overscroll-x-contain snap-x snap-mandatory touch-pan-x touch-pan-y"><div className="grid grid-flow-col auto-cols-[minmax(155px,1fr)] sm:auto-cols-[185px] xl:auto-cols-[205px] gap-2 sm:gap-2.5 items-start min-w-max">
         {PIPELINE_STAGES.map(({ status, key }) => {
           const stageLeads = filteredLeads
             .filter((l) =>
@@ -563,7 +563,7 @@ export const PipelineSection: React.FC = () => {
               onDragLeave={() => setDragOverStage(null)}
               onDrop={() => handleDrop(status)}
               data-pipeline-stage={status}
-              className={`h-[min(680px,calc(100vh-230px))] min-h-[360px] rounded-xl sm:rounded-2xl border overflow-hidden card-surface transition-all flex flex-col snap-start ${
+              className={`h-auto min-h-[360px] rounded-xl sm:rounded-2xl border overflow-visible card-surface transition-all flex flex-col snap-start ${
                 isOver
                   ? 'bg-[#ECFDF5]/80 border-[#16966A] ring-2 ring-[#16966A]/25'
                   : stStyle.column
@@ -594,7 +594,7 @@ export const PipelineSection: React.FC = () => {
               </div>
 
               {/* Stage Clients List */}
-              <div className="flex-1 min-h-0 p-2 sm:p-2.5 space-y-2.5 overflow-y-auto overscroll-contain">
+              <div className="flex flex-col flex-none min-h-0 p-2 sm:p-2.5 space-y-2.5 overflow-visible">
                 {stageLeads.length === 0 ? (
                   <div className="py-8 px-3 rounded-xl border border-dashed border-zinc-300 bg-white text-center text-xs font-medium text-zinc-500">
                     {t.pipeline.emptyStage}
@@ -673,7 +673,7 @@ export const PipelineSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setQuickModal('lead')}
-                className="mx-2 mb-2.5 mt-1 h-9 rounded-lg border border-[#047857] bg-[#059669] text-[11px] font-extrabold text-white shadow-sm hover:bg-[#047857] hover:shadow-md inline-flex items-center justify-center gap-1.5 transition-all"
+                className="mx-2 mb-2.5 mt-1 h-9 w-[calc(100%-1rem)] shrink-0 rounded-lg border border-[#047857] bg-[#059669] text-[11px] font-extrabold text-white shadow-sm hover:bg-[#047857] hover:shadow-md inline-flex items-center justify-center gap-1.5 transition-all"
               >
                 <Plus className="h-3.5 w-3.5" />
                 {t.leads.addLead}
